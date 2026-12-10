@@ -1,0 +1,37 @@
+@page
+@model RegisterModel
+@{
+	ViewData["Title"] = "Registracija";
+}
+
+<section class="page-content">
+	<div class="container">
+		<div class="page-heading">
+			<h1>Izradite račun</h1>
+			<p>Registrirajte se kako biste započeli.</p>
+		</div>
+		<form method="post" class="mt-4" style="max-width: 32rem;">
+			@Html.AntiForgeryToken()
+			<input type="hidden" asp-for="ReturnUrl" />
+			<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+			<div class="mb-3">
+				<label asp-for="Input.Email" class="form-label"></label>
+				<input asp-for="Input.Email" class="form-control" autocomplete="username" />
+				<span asp-validation-for="Input.Email" class="text-danger"></span>
+			</div>
+			<div class="mb-3">
+				<label asp-for="Input.Password" class="form-label"></label>
+				<input asp-for="Input.Password" class="form-control" autocomplete="new-password" />
+				<span asp-validation-for="Input.Password" class="text-danger"></span>
+				<div class="form-text">Lozinka mora imati najmanje 6 znakova te sadržavati veliko i malo slovo, broj i poseban znak.</div>
+			</div>
+			<div class="mb-3">
+				<label asp-for="Input.ConfirmPassword" class="form-label"></label>
+				<input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" />
+				<span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+			</div>
+			<button type="submit" class="btn btn-accent">Registracija</button>
+		</form>
+		<p class="mt-4">Već imate račun? <a asp-area="Identity" asp-page="/Account/Login">Prijavite se</a>.</p>
+	</div>
+</section>

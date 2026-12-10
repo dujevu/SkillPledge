@@ -1,0 +1,35 @@
+@page
+@model LoginModel
+@{
+	ViewData["Title"] = "Prijava";
+}
+
+<section class="page-content">
+	<div class="container">
+		<div class="page-heading">
+			<h1>Prijavite se</h1>
+			<p>Prijavite se u svoj račun za nastavak.</p>
+		</div>
+		<form method="post" class="mt-4" style="max-width: 32rem;">
+			@Html.AntiForgeryToken()
+			<input type="hidden" asp-for="ReturnUrl" />
+			<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+			<div class="mb-3">
+				<label asp-for="Input.Email" class="form-label"></label>
+				<input asp-for="Input.Email" class="form-control" autocomplete="username" />
+				<span asp-validation-for="Input.Email" class="text-danger"></span>
+			</div>
+			<div class="mb-3">
+				<label asp-for="Input.Password" class="form-label"></label>
+				<input asp-for="Input.Password" class="form-control" autocomplete="current-password" />
+				<span asp-validation-for="Input.Password" class="text-danger"></span>
+			</div>
+			<div class="form-check mb-3">
+				<input asp-for="Input.RememberMe" class="form-check-input" />
+				<label asp-for="Input.RememberMe" class="form-check-label"></label>
+			</div>
+			<button type="submit" class="btn btn-accent">Prijava</button>
+		</form>
+		<p class="mt-4">Nemate račun? <a asp-area="Identity" asp-page="/Account/Register">Registrirajte se</a>.</p>
+	</div>
+</section>

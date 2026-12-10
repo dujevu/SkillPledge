@@ -1,0 +1,35 @@
+@model InternshipApplicationViewModel
+@{
+	ViewData["Title"] = "Prijava za praksu";
+}
+
+<section class="page-content">
+	<div class="container">
+		<div class="page-heading">
+			<p class="eyebrow">@Model.CompanyName</p>
+			<h1>Prijava za praksu: @Model.InternshipTitle</h1>
+			<p>Ovo je demonstracijska ponuda, a ne službeni oglas. Prijava i životopis spremaju se u aplikaciji i neće biti poslani poslodavcu.</p>
+		</div>
+
+		<form asp-action="Create" method="post" enctype="multipart/form-data" class="mt-4" style="max-width: 42rem;">
+			<input asp-for="InternshipId" type="hidden" />
+			<div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+			<div class="mb-3">
+				<label asp-for="CoverLetter" class="form-label"></label>
+				<textarea asp-for="CoverLetter" class="form-control" rows="7" maxlength="5000"></textarea>
+				<span asp-validation-for="CoverLetter" class="text-danger"></span>
+			</div>
+			<div class="mb-3">
+				<label asp-for="CvFile" class="form-label"></label>
+				<input asp-for="CvFile" type="file" class="form-control" accept="application/pdf,.pdf" />
+				<span asp-validation-for="CvFile" class="text-danger"></span>
+			</div>
+			<button type="submit" class="btn btn-accent">Pošalji prijavu</button>
+			<a asp-controller="Home" asp-action="Internships" class="btn btn-outline-secondary ms-2">Natrag na prakse</a>
+		</form>
+	</div>
+</section>
+
+@section Scripts {
+	<partial name="_ValidationScriptsPartial" />
+}

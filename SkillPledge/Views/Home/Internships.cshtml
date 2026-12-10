@@ -1,0 +1,76 @@
+@model IReadOnlyList<Internship>
+
+@{
+	ViewData["Title"] = "Studentske prakse";
+}
+
+<section class="page-hero">
+	<div class="page-heading">
+		<p class="eyebrow">Pronađite priliku za razvoj</p>
+		<h1>Studentske prakse koje vas vode naprijed.</h1>
+		<p>Istražite otvorene prilike tvrtki koje traže znatiželjne i motivirane studente poput vas.</p>
+	</div>
+</section>
+
+<section class="page-content">
+	@if (Model.Count == 0)
+	{
+		<div class="empty-state">
+			<h2>Trenutačno nema otvorenih studentskih praksi.</h2>
+			<p>Provjerite ponovno uskoro — ovdje će se pojaviti nove prilike.</p>
+		</div>
+	}
+	else
+	{
+		<p class="listing-count">Otvorene prilike: @Model.Count</p>
+		<div class="row g-4">
+			@foreach (var internship in Model)
+			{
+				<div class="col-lg-6">
+					<article class="internship-card">
+						<p class="internship-company">
+							@if (!string.IsNullOrWhiteSpace(internship.Company.Website))
+							{
+								<a href="@internship.Company.Website" target="_blank" rel="noopener noreferrer">@internship.Company.Name</a>
+							}
+							else
+							{
+								@internship.Company.Name
+							}
+						</p>
+						@if (internship.IsDemonstration)
+						{
+							<p class="badge text-bg-warning">Ogledna praksa — nije službeni oglas</p>
+						}
+						<h2>@internship.Title</h2>
+						<p class="internship-description">@internship.Description</p>
+						<div class="internship-meta">
+							@if (!string.IsNullOrWhiteSpace(internship.Location))
+							{
+								<span>@internship.Location</span>
+							}
+							@if (!string.IsNullOrWhiteSpace(internship.EmploymentType))
+							{
+								<span>@internship.EmploymentType</span>
+							}
+							@if (internship.ApplicationDeadline.HasValue)
+							{
+								<span>Rok za prijavu: @internship.ApplicationDeadline.Value.ToString("d. MMMM yyyy")</span>
+							}
+						</div>
+						@if (internship.RequiredSkills.Count > 0)
+						{
+							<div class="skill-tags" aria-label="Potrebne vještine">
+								@foreach (var skill in internship.RequiredSkills.OrderBy(skill => skill.Name))
+								{
+									<span class="skill-tag">@skill.Name</span>
+								}
+							</div>
+						}
+					<a class="btn btn-accent mt-3" asp-controller="Applications" asp-action="Create" asp-route-internshipId="@internship.Id">Prijavite se na praksu</a>
+					</article>
+				</div>
+			}
+		</div>
+	}
+</section>

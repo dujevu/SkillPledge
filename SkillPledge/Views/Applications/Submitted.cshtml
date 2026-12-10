@@ -1,0 +1,16 @@
+@model InternshipApplicationViewModel
+@{
+	ViewData["Title"] = "Prijava poslana";
+}
+
+<section class="page-content">
+	<div class="container">
+		<div class="page-heading">
+			<p class="eyebrow">@Model.CompanyName</p>
+			<h1>Prijava je spremljena</h1>
+			<p>Vaša prijava za praksu „@Model.InternshipTitle” uspješno je spremljena u aplikaciji.</p>
+			<p>Ovo je demonstracijska ponuda; prijava i životopis nisu poslani poslodavcu.</p>
+			<a class="btn btn-accent mt-3" asp-controller="Home" asp-action="Internships">Pogledajte ostale prakse</a>
+		</div>
+	</div>
+</section>

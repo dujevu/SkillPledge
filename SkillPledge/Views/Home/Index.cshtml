@@ -1,8 +1,63 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Pronađite svoju sljedeću priliku";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero-section">
+    <div class="hero-copy">
+        <p class="eyebrow">Bolji početak vaše karijere</p>
+        <h1>Napravite sljedeći korak <span>koji se računa.</span></h1>
+        <p class="hero-description">Otkrijte studentske prakse na kojima vaša znatiželja, ideje i ambicija mogu prerasti u stvarno iskustvo.</p>
+        <div class="hero-actions">
+            <a class="btn btn-accent btn-lg" asp-controller="Home" asp-action="Internships">Istražite prakse</a>
+            <a class="btn btn-outline-light btn-lg" asp-controller="Home" asp-action="Students">Kako funkcionira</a>
+        </div>
+        <div class="hero-note"><span class="hero-note-mark" aria-hidden="true">&#10003;</span> Vaša sljedeća prilika počinje ovdje</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit orbit-one"></div>
+        <div class="hero-orbit orbit-two"></div>
+        <div class="hero-card">
+            <div class="hero-card-top"><span class="hero-card-dot"></span><span>VAŠA KARIJERA U POKRETU</span></div>
+            <div class="hero-card-symbol">IC</div>
+            <div class="hero-card-line line-wide"></div>
+            <div class="hero-card-line line-short"></div>
+            <div class="hero-card-tags"><span>Učite</span><span>Stvarajte</span><span>Rastite</span></div>
+        </div>
+        <div class="hero-float float-top"><span class="float-icon">01</span><span>Otkrijte<br />prilike</span></div>
+        <div class="hero-float float-bottom"><span class="float-icon">02</span><span>Počnite graditi<br />svoju budućnost</span></div>
+    </div>
+</section>
+
+<section class="content-section home-intro">
+    <div class="section-heading">
+        <p class="eyebrow">Stvoreno za vaše novo poglavlje</p>
+        <h2>Pronađite pravi put naprijed</h2>
+        <p>InternConnect povezuje studente i tvrtke koje razmišljaju unaprijed kroz vrijedna iskustva studentske prakse.</p>
+    </div>
+    <div class="row g-4 audience-cards">
+        <div class="col-md-6">
+            <article class="audience-card student-card">
+                <div class="card-index">01 / STUDENTI</div>
+                <h3>Pretvorite svoje znanje u konkretne vještine.</h3>
+                <p>Istražite prilike, učite od pravih timova i samouvjereno zakoračite u svijet rada.</p>
+                <a class="text-link" asp-controller="Home" asp-action="Students">Upoznajte studentsko iskustvo <span aria-hidden="true">&#8594;</span></a>
+            </article>
+        </div>
+        <div class="col-md-6">
+            <article class="audience-card company-card">
+                <div class="card-index">02 / TVRTKE</div>
+                <h3>Upoznajte ljude koji oblikuju budućnost.</h3>
+                <p>Povežite se s novim talentima i pružite studentima priliku da doprinesu, uče i razvijaju se u vašem timu.</p>
+                <a class="text-link" asp-controller="Home" asp-action="Companies">Otkrijte što InternConnect nudi tvrtkama <span aria-hidden="true">&#8594;</span></a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="home-cta">
+    <div>
+        <p class="eyebrow">Vaše novo poglavlje bliže je nego što mislite</p>
+        <h2>Spremni pronaći ono što vam odgovara?</h2>
+    </div>
+    <a class="btn btn-accent" asp-controller="Home" asp-action="Internships">Pregledajte otvorene prakse</a>
+</section>
