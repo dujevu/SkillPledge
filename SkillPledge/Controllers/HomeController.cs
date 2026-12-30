@@ -15,17 +15,24 @@ namespace SkillPledge.Controllers
 
         public async Task<IActionResult> Internships()
         {
-            var now = DateTimeOffset.UtcNow;
-            var internships = await dbContext.Internships
-                .AsNoTracking()
-                .Where(internship => internship.IsActive &&
-                    (!internship.ApplicationDeadline.HasValue || internship.ApplicationDeadline >= now))
-                .Include(internship => internship.Company)
-                .Include(internship => internship.RequiredSkills)
-                .OrderByDescending(internship => internship.PostedAt)
-                .ToListAsync();
+            try
+            {
+                var now = DateTimeOffset.UtcNow;
+                var internships = await dbContext.Internships
+                    .AsNoTracking()
+                    .Where(internship => internship.IsActive &&
+                        (!internship.ApplicationDeadline.HasValue || internship.ApplicationDeadline >= now))
+                    .Include(internship => internship.Company)
+                    .Include(internship => internship.RequiredSkills)
+                    .OrderByDescending(internship => internship.PostedAt)
+                    .ToListAsync();
 
-            return View(internships);
+                return View(internships);
+            }
+            catch
+            {
+                return View(new List<Internship>());
+            }
         }
 
         public IActionResult Students()
